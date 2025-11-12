@@ -1,10 +1,10 @@
 import React from "react";
 import { Navigate, useLocation } from "react-router";
-import { useAuthState } from "react-firebase-hooks/auth"; // optional hook
-import { auth } from "../firebase/firebase.config";
+import { auth } from "../firebase/firebase.init";
+import useAuth from "../hooks/useAuth";
 
 export default function ProtectedRoute({ children }) {
-  const [user, loading] = useAuthState(auth);
+  const {user, loading} = useAuth(auth);
   const location = useLocation();
 
   if (loading) return <div>Loading...</div>;

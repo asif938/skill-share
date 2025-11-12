@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router"; // react-router
+import { Link, useLocation, useNavigate } from "react-router"; // react-router
 import toast from "react-hot-toast";
 import { createUserWithEmailAndPassword, updateProfile, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../firebase/firebase.init"; // <-- use your exported auth
@@ -12,6 +12,9 @@ export default function Signup() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const { signInWithGoogle } = useAuth();
+
+  const location = useLocation();
+  const from = location.state?.from || '/';
 
   const navigate = useNavigate();
 
@@ -53,19 +56,8 @@ export default function Signup() {
     signInWithGoogle()
       .then(async (result) => {
         console.log(result);
-        // const userInfo = {
-        //   // name: user.displayName,
-        //   email: user.email,
-        //   role: 'user',
-        //   created_at: new Date().toISOString(),
-        //   last_log_in: new Date().toISOString()
-        // }
-        // const res = await axiosInstance.post('/users', userInfo);
-        // console.log(res.data);
 
-        //askForNotificationPermission(user.email); // added in notification branch
-
-        // navigate(from);
+        navigate(from);
       })
       .catch(error => {
         console.error(error);

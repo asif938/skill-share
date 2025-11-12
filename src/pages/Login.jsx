@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router";
 import toast from "react-hot-toast";
+import useAuth from "../hooks/useAuth";
 
 export default function Login({ setUser }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const { signInWithGoogle } = useAuth();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -32,14 +34,17 @@ export default function Login({ setUser }) {
 
   // Google Login (replace with Firebase Google login)
   const handleGoogleLogin = () => {
-    const googleUser = {
-      displayName: "Google User",
-      email: "google@skillswap.com",
-      photoURL: "https://i.pravatar.cc/40",
-    };
-    setUser(googleUser);
-    toast.success("Logged in with Google!");
-    navigate(from, { replace: true });
+    console.log("Google Login");
+    // Add your Google Auth logic here
+    signInWithGoogle()
+      .then(async (result) => {
+        console.log(result);
+
+        navigate(from);
+      })
+      .catch(error => {
+        console.error(error);
+      })
   };
 
   return (

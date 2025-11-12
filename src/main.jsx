@@ -10,6 +10,7 @@ import SkillDetails from './pages/SkillDetails.jsx';
 import Login from './pages/Login.jsx';
 import SignUp from './pages/SignUp.jsx';
 import AuthProvider from './providers/AuthProvider.jsx';
+import ProtectedRoute from './routes/ProtectedRoute.jsx';
 
 const router = createBrowserRouter([
   {
@@ -31,7 +32,7 @@ const router = createBrowserRouter([
       {
         // Dynamic route for skill details
         path: "skill/:id",
-        element: <SkillDetails />,
+        element: <ProtectedRoute><SkillDetails /></ProtectedRoute>,
       },
     ]
   },

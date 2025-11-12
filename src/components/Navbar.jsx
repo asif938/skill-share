@@ -2,9 +2,15 @@ import React, { useState } from "react";
 import { Link } from "react-router";
 import useAuth from "../hooks/useAuth";
 
-export default function Navbar({ onLogout }) {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { user, logOut } = useAuth()
+
+  const onLogout = () => {
+        logOut()
+        .then(result => { console.log(result) })
+        .catch(error => console.log(error))
+    }
 
   return (
     <nav className="bg-white shadow-md fixed w-full z-50">
