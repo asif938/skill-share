@@ -11,6 +11,7 @@ import Login from './pages/Login.jsx';
 import SignUp from './pages/SignUp.jsx';
 import AuthProvider from './providers/AuthProvider.jsx';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
+import Profile from './pages/Profile.jsx';
 
 const router = createBrowserRouter([
   {
@@ -28,6 +29,10 @@ const router = createBrowserRouter([
       {
         path: "Signup",
         element: <SignUp></SignUp>,
+      },
+      {
+        path: "profile",
+        element: <Profile></Profile>,
       },
       {
         // Dynamic route for skill details
